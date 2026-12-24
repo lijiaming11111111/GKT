@@ -96,3 +96,5 @@ Mapper SQL 中出现的表：`user`、`dish`、`order`。`user` / `order` 是 My
 - `OrderMapper` 中 `SELECT * FROM order` 等语句未给 `order` 加反引号。
 - `GetDishByIdVO.image` 的类型是 `MultipartFile`，而数据库 `image` 列是字符串，VO 映射存在类型不匹配。
 - `README.md` 的“项目进度”停留在用户模块 CRUD，实际已包含菜品、订单、文件上传和 AI 对话模块。
+
+GKT-Team
