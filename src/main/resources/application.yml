@@ -17,19 +17,32 @@ spring:
 #      password: "hJZHJZG8JVRdpIfHAwxgsaBAt0qFlJqX"
 #      database: 0
       host: 127.0.0.1
-      port: 6379
+#      不用RAG只留本地
+#      port: 6379
+#      用RAG
+      port: 6380
       database: 0
   ai:
     model:
       # 当前没有可用的本地 ONNX 模型，先关闭 transformers embedding 自动装配，避免启动失败。
       # 等 text2vec-base-chinese/model.onnx 就位后，把 none 改成 transformers 即可启用。
-      embedding: none
+      embedding: transformers
     embedding:
       transformer:
+#        onnx:
+#          model-uri: classpath:/text2vec-base-chinese/model.onnx
+#        tokenizer:
+#          uri: classpath:/text2vec-base-chinese/tokenizer.json
         onnx:
-          model-uri: classpath:/text2vec-base-chinese/model.onnx
+          model-uri: file:./models/bge-small-zh-v1/model_quantized.onnx
         tokenizer:
-          uri: classpath:/text2vec-base-chinese/tokenizer.json
+          uri: file:./models/bge-small-zh-v1/tokenizer.json
+    vectorstore:
+      redis:
+        uri: redis://127.0.0.1:6380
+        index-name: flashmeal-knowledge
+        prefix: "flashmeal:rag:"
+        initialize-schema: true       # 首次启动自动建索引
     openai:
       # 必须通过环境变量 AI_API_KEY 提供，不要在配置文件里写默认值
       api-key: ${AI_API_KEY:sk-812e82f1c4474de5bd3d9d18fca674fc}
@@ -39,6 +52,9 @@ spring:
           model: ${AI_CHAT_MODEL:deepseek-v4-flash}
 
 flashmeal:
+  rag:
+    top-k: 4
+    similarity-threshold: 0.5
   minio:
     endpoint: ${MINIO_ENDPOINT:http://127.0.0.1:9000}
     # 敏感信息不写默认值，由环境变量注入
