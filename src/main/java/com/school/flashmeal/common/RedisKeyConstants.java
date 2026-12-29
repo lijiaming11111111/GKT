@@ -11,6 +11,9 @@ public class RedisKeyConstants {
     /** AI 会话归属前缀，完整 key 形如：ai:conv:owner:<conversationId> */
     public static final String AI_CONV_OWNER = "ai:conv:owner:";
 
+    /** AI 用户会话列表前缀，ZSet，member=会话ID，score=最近一次对话时间戳，key 形如：ai:conv:list:<userId> */
+    public static final String AI_CONV_LIST = "ai:conv:list:";
+
     /** AI 待确认订单前缀，完整 key 形如：ai:order:pending:<userId>:<conversationId> */
     public static final String AI_ORDER_PENDING = "ai:order:pending:";
 
