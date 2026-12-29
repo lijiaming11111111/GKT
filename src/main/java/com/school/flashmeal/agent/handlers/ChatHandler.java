@@ -6,6 +6,7 @@ import com.school.flashmeal.agent.tools.OrderLifecycleTools;
 import com.school.flashmeal.agent.tools.OrderTools;
 import com.school.flashmeal.common.UnauthorizedException;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.stereotype.Component;
 
@@ -19,17 +20,20 @@ public class ChatHandler {
     private final DishTools dishTools;
     private final OrderTools orderTools;
     private final OrderLifecycleTools orderLifecycleTools;
+    private final QuestionAnswerAdvisor questionAnswerAdvisor;
 
     public ChatHandler(ChatClient chatClient,
                        PromptManager promptManager,
                        DishTools dishTools,
                        OrderTools orderTools,
-                       OrderLifecycleTools orderLifecycleTools) {
+                       OrderLifecycleTools orderLifecycleTools,
+                       QuestionAnswerAdvisor questionAnswerAdvisor) {
         this.chatClient = chatClient;
         this.promptManager = promptManager;
         this.dishTools = dishTools;
         this.orderTools = orderTools;
         this.orderLifecycleTools = orderLifecycleTools;
+        this.questionAnswerAdvisor = questionAnswerAdvisor;
     }
 
     /**
@@ -57,6 +61,8 @@ public class ChatHandler {
                         "userId", userId,
                         "conversationId", id))
                 .advisors(a -> a
+                        // 简单版 RAG：请求前从向量库召回知识文档片段并拼进提示词
+                        .advisors(questionAnswerAdvisor)
                         .param(ChatMemory.CONVERSATION_ID, id)
                         .param("operationType", "agent/chat"))
                 .call();

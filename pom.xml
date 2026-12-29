@@ -30,6 +30,8 @@
 
 	<properties>
 		<java.version>17</java.version>
+		<!-- Spring Boot 4.0.8 默认管理 Jedis 7.0.0，但 Spring AI 2.0 的 Redis 向量库需要 7.4.1 的 RedisClient API -->
+		<jedis.version>7.4.1</jedis.version>
 	</properties>
 
 	<dependencyManagement>
@@ -163,6 +165,39 @@
 			<artifactId>minio</artifactId>
 			<version>8.5.12</version>
 		</dependency>
+		<!-- 向量库：Redis Stack -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-starter-vector-store-redis</artifactId>
+		</dependency>
+		<!-- 模块化 RAG（RetrievalAugmentationAdvisor） -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-rag</artifactId>
+		</dependency>
+		<!-- 简单版 QuestionAnswerAdvisor 所在模块 -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-vector-store-advisor</artifactId>
+		</dependency>
+		<!-- 文档解析 -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-tika-document-reader</artifactId>
+		</dependency>
+		<!-- 显式指定 commons-io 版本：Tika 3.3.1 需要 2.22.0（BoundedInputStream.builder），
+			 否则会被 minio -> commons-compress 传递进来的 2.15.1 覆盖，解析文档时报 NoSuchMethodError -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.22.0</version>
+		</dependency>
+		<!-- 可选：Markdown 文档解析 -->
+		<dependency>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-markdown-document-reader</artifactId>
+		</dependency>
+
 	</dependencies>
 
 	<build>
