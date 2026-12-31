@@ -44,6 +44,7 @@ public class JwtInterceptor implements HandlerInterceptor {
             throw new UnauthorizedException("登录已失效，请重新登录");
         }
         BaseContext.setCurrentUserId(userId);
+        BaseContext.setCurrentUserLongId(userId);
         return true;
     }
 
@@ -51,5 +52,6 @@ public class JwtInterceptor implements HandlerInterceptor {
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) {
         // 请求结束必须清理，否则线程池复用会串到下一个请求
         BaseContext.removeCurrentUserId();
+        BaseContext.removeCurrentUserLongId();
     }
 }
