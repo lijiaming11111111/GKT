@@ -14,7 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 public class PageResult<T> implements Serializable {
    @Schema(description = "总记录数")
-   private int total;
+   private Long total;
 
     @Schema(description = "返回数据列表")
     private List<T> records;

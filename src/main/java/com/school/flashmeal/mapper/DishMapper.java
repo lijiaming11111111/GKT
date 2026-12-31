@@ -1,5 +1,6 @@
 package com.school.flashmeal.mapper;
 
+import com.github.pagehelper.Page;
 import com.school.flashmeal.entity.Dish;
 import com.school.flashmeal.vo.dish.DishToolVO;
 import com.school.flashmeal.vo.dish.GetDishByIdVO;
@@ -19,7 +20,7 @@ public interface DishMapper {
 
     // 数据库列叫 status，VO 字段叫 dishStatus，用别名映射
     @Select("SELECT id,name,price,image,category,description,status AS dish_status FROM dish")
-    List<PageDishVO> pageDish();
+    Page<PageDishVO> pageDish();
 
     @Select("SELECT id,name,price,image,category,description,status AS dish_status FROM dish WHERE id = #{id}")
     GetDishByIdVO getDishById(Integer id);

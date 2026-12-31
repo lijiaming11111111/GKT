@@ -1,5 +1,6 @@
 package com.school.flashmeal.service.impl;
 
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.school.flashmeal.common.BusinessException;
@@ -48,8 +49,8 @@ public class DishServiceImpl implements DishService {
     @Override
     public PageResult<PageDishVO> pageDish(Integer pageNum, Integer pageSize) {
         PageHelper.startPage(pageNum,pageSize);
-        List<PageDishVO> pages=dishMapper.pageDish();
-        return new PageResult<>(pageSize,pages);
+        Page<PageDishVO> pages = dishMapper.pageDish();
+        return new PageResult<>(pages.getTotal(),pages.getResult());
     }
 
     @Override

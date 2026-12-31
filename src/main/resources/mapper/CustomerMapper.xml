@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.school.flashmeal.mapper.CustomerMapper">
+
+    <!-- 分页查询客户列表，分页由 PageHelper 拦截 -->
+    <select id="pageCustomer" parameterType="com.school.flashmeal.dto.customer.PageCustomerDTO"
+            resultType="com.school.flashmeal.vo.customer.PageCustomerVO">
+        SELECT id, user_id, name, industry, region, scale, phone, email, status,
+               last_follow_time, next_follow_time, create_time
+        FROM gkt_crm_customer
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <!-- 更新客户信息，字段为空表示不修改 -->
+    <update id="updateCustomer" parameterType="com.school.flashmeal.entity.Customer">
+        UPDATE gkt_crm_customer
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="industry != null">industry = #{industry},</if>
+            <if test="region != null">region = #{region},</if>
+            <if test="scale != null">scale = #{scale},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="lastFollowTime != null">last_follow_time = #{lastFollowTime},</if>
+            <if test="nextFollowTime != null">next_follow_time = #{nextFollowTime},</if>
+            update_by = #{updateBy},
+            update_time = #{updateTime},
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>
